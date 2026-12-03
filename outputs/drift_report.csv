@@ -1,0 +1,10 @@
+feature,csi_stressed,status_stressed,max_bin_shift_stressed,csi_oot,status_oot,max_bin_shift_oot
+dti_ratio,1.208867,red,0.2225,0.008466,green,0.0265
+credit_utilization,0.656013,red,0.256,0.002683,green,0.012
+recent_inquiries_6m,0.470636,red,0.221146,0.00156,green,0.014396
+delinq_24m,0.129349,amber,0.165083,0.000854,green,0.012167
+annual_income,0.126961,amber,0.09675,0.004267,green,0.01675
+credit_age_months,0.071366,green,0.066604,0.001936,green,0.010896
+home_ownership,0.010309,green,0.049146,0.000994,green,0.015104
+employment_years,0.003519,green,0.013729,0.001326,green,0.017229
+loan_to_income,0.000839,green,0.01175,0.001302,green,0.008646

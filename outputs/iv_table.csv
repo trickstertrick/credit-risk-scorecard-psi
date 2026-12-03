@@ -1,0 +1,11 @@
+feature,type,n_bins,iv,strength,monotonic_direction,is_monotonic,selected
+credit_utilization,numeric,8,0.392698,Strong,increasing_risk,True,True
+dti_ratio,numeric,8,0.236036,Medium,increasing_risk,True,True
+credit_age_months,numeric,7,0.207968,Medium,decreasing_risk,True,True
+delinq_24m,numeric,2,0.176021,Medium,increasing_risk,True,True
+annual_income,numeric,6,0.134254,Medium,decreasing_risk,True,True
+recent_inquiries_6m,numeric,4,0.118927,Medium,increasing_risk,True,True
+home_ownership,categorical,3,0.097692,Weak,categorical,True,True
+employment_years,numeric,5,0.073932,Weak,decreasing_risk,True,True
+loan_to_income,numeric,5,0.020052,Weak,increasing_risk,True,True
+application_day_of_month,numeric,4,0.004075,Unpredictive (Drop),decreasing_risk,True,False

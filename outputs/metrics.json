@@ -1,0 +1,441 @@
+{
+  "config": {
+    "seed": 42,
+    "pdo": 20.0,
+    "base_score": 600.0,
+    "base_odds": 50.0,
+    "factor": 28.853901,
+    "offset": 487.122876,
+    "base_points": 571.5213,
+    "iv_threshold": 0.02,
+    "laplace_smoothing": 0.5,
+    "max_point_reconstruction_error": 3.410605131648481e-13
+  },
+  "feature_selection": {
+    "n_candidate_features": 10,
+    "n_selected_features": 9,
+    "selected_features": [
+      "credit_utilization",
+      "dti_ratio",
+      "credit_age_months",
+      "delinq_24m",
+      "annual_income",
+      "recent_inquiries_6m",
+      "home_ownership",
+      "employment_years",
+      "loan_to_income"
+    ],
+    "dropped_features": [
+      "application_day_of_month"
+    ],
+    "iv_ranking": [
+      {
+        "feature": "credit_utilization",
+        "type": "numeric",
+        "n_bins": 8,
+        "iv": 0.392698,
+        "strength": "Strong",
+        "monotonic_direction": "increasing_risk",
+        "is_monotonic": true,
+        "selected": true
+      },
+      {
+        "feature": "dti_ratio",
+        "type": "numeric",
+        "n_bins": 8,
+        "iv": 0.236036,
+        "strength": "Medium",
+        "monotonic_direction": "increasing_risk",
+        "is_monotonic": true,
+        "selected": true
+      },
+      {
+        "feature": "credit_age_months",
+        "type": "numeric",
+        "n_bins": 7,
+        "iv": 0.207968,
+        "strength": "Medium",
+        "monotonic_direction": "decreasing_risk",
+        "is_monotonic": true,
+        "selected": true
+      },
+      {
+        "feature": "delinq_24m",
+        "type": "numeric",
+        "n_bins": 2,
+        "iv": 0.176021,
+        "strength": "Medium",
+        "monotonic_direction": "increasing_risk",
+        "is_monotonic": true,
+        "selected": true
+      },
+      {
+        "feature": "annual_income",
+        "type": "numeric",
+        "n_bins": 6,
+        "iv": 0.134254,
+        "strength": "Medium",
+        "monotonic_direction": "decreasing_risk",
+        "is_monotonic": true,
+        "selected": true
+      },
+      {
+        "feature": "recent_inquiries_6m",
+        "type": "numeric",
+        "n_bins": 4,
+        "iv": 0.118927,
+        "strength": "Medium",
+        "monotonic_direction": "increasing_risk",
+        "is_monotonic": true,
+        "selected": true
+      },
+      {
+        "feature": "home_ownership",
+        "type": "categorical",
+        "n_bins": 3,
+        "iv": 0.097692,
+        "strength": "Weak",
+        "monotonic_direction": "categorical",
+        "is_monotonic": true,
+        "selected": true
+      },
+      {
+        "feature": "employment_years",
+        "type": "numeric",
+        "n_bins": 5,
+        "iv": 0.073932,
+        "strength": "Weak",
+        "monotonic_direction": "decreasing_risk",
+        "is_monotonic": true,
+        "selected": true
+      },
+      {
+        "feature": "loan_to_income",
+        "type": "numeric",
+        "n_bins": 5,
+        "iv": 0.020052,
+        "strength": "Weak",
+        "monotonic_direction": "increasing_risk",
+        "is_monotonic": true,
+        "selected": true
+      },
+      {
+        "feature": "application_day_of_month",
+        "type": "numeric",
+        "n_bins": 4,
+        "iv": 0.004075,
+        "strength": "Unpredictive (Drop)",
+        "monotonic_direction": "decreasing_risk",
+        "is_monotonic": true,
+        "selected": false
+      }
+    ]
+  },
+  "pd_validation": {
+    "dev_train": {
+      "n_samples": 9600,
+      "n_defaults": 488,
+      "observed_default_rate": 0.050833,
+      "mean_predicted_pd": 0.050813,
+      "calibration_ratio": 0.9996,
+      "roc_auc": 0.786383,
+      "gini": 0.572765,
+      "ks_stat": 0.432713,
+      "ks_threshold": 0.05316,
+      "brier_score": 0.044404,
+      "ece": 0.006118,
+      "hosmer_lemeshow_stat": 9.5523,
+      "hosmer_lemeshow_pvalue": 0.297865,
+      "hosmer_lemeshow_df": 8
+    },
+    "dev_holdout": {
+      "n_samples": 2400,
+      "n_defaults": 122,
+      "observed_default_rate": 0.050833,
+      "mean_predicted_pd": 0.049117,
+      "calibration_ratio": 0.9662,
+      "roc_auc": 0.748275,
+      "gini": 0.496549,
+      "ks_stat": 0.383252,
+      "ks_threshold": 0.066884,
+      "brier_score": 0.044725,
+      "ece": 0.007419,
+      "hosmer_lemeshow_stat": 7.9975,
+      "hosmer_lemeshow_pvalue": 0.433711,
+      "hosmer_lemeshow_df": 8
+    },
+    "oot": {
+      "n_samples": 4000,
+      "n_defaults": 202,
+      "observed_default_rate": 0.0505,
+      "mean_predicted_pd": 0.049581,
+      "calibration_ratio": 0.9818,
+      "roc_auc": 0.740777,
+      "gini": 0.481555,
+      "ks_stat": 0.378013,
+      "ks_threshold": 0.041665,
+      "brier_score": 0.044831,
+      "ece": 0.008577,
+      "hosmer_lemeshow_stat": 14.0023,
+      "hosmer_lemeshow_pvalue": 0.081706,
+      "hosmer_lemeshow_df": 8
+    },
+    "stressed": {
+      "n_samples": 4000,
+      "n_defaults": 725,
+      "observed_default_rate": 0.18125,
+      "mean_predicted_pd": 0.141318,
+      "calibration_ratio": 0.7797,
+      "roc_auc": 0.785259,
+      "gini": 0.570519,
+      "ks_stat": 0.444685,
+      "ks_threshold": 0.149968,
+      "brier_score": 0.125141,
+      "ece": 0.039932,
+      "hosmer_lemeshow_stat": 68.7013,
+      "hosmer_lemeshow_pvalue": 0.0,
+      "hosmer_lemeshow_df": 8
+    }
+  },
+  "score_distributions": {
+    "dev_train": {
+      "mean_score": 586.89,
+      "std_score": 31.84,
+      "p10_score": 545.25,
+      "median_score": 587.92,
+      "p90_score": 627.5
+    },
+    "dev_holdout": {
+      "mean_score": 587.77,
+      "std_score": 31.51,
+      "p10_score": 545.41,
+      "median_score": 588.19,
+      "p90_score": 627.69
+    },
+    "oot": {
+      "mean_score": 587.17,
+      "std_score": 31.22,
+      "p10_score": 546.16,
+      "median_score": 588.12,
+      "p90_score": 627.19
+    },
+    "stressed": {
+      "mean_score": 550.6,
+      "std_score": 32.12,
+      "p10_score": 509.32,
+      "median_score": 550.28,
+      "p90_score": 592.59
+    }
+  },
+  "expected_loss": {
+    "dev_train": {
+      "total_ead": 155394494.76,
+      "total_expected_loss": 3612695.26,
+      "total_realized_loss": 3587188.81,
+      "expected_loss_rate": 0.023249,
+      "realized_loss_rate": 0.023084,
+      "el_coverage_ratio": 1.0071,
+      "mean_predicted_lgd": 0.497,
+      "mean_realized_lgd_defaults": 0.5069
+    },
+    "dev_holdout": {
+      "total_ead": 38101324.05,
+      "total_expected_loss": 870077.47,
+      "total_realized_loss": 898900.14,
+      "expected_loss_rate": 0.022836,
+      "realized_loss_rate": 0.023592,
+      "el_coverage_ratio": 0.9679,
+      "mean_predicted_lgd": 0.494,
+      "mean_realized_lgd_defaults": 0.5256
+    },
+    "oot": {
+      "total_ead": 65899395.11,
+      "total_expected_loss": 1509885.9,
+      "total_realized_loss": 1549247.65,
+      "expected_loss_rate": 0.022912,
+      "realized_loss_rate": 0.023509,
+      "el_coverage_ratio": 0.9746,
+      "mean_predicted_lgd": 0.4997,
+      "mean_realized_lgd_defaults": 0.5427
+    },
+    "stressed": {
+      "total_ead": 54242765.53,
+      "total_expected_loss": 3593923.28,
+      "total_realized_loss": 5451320.48,
+      "expected_loss_rate": 0.066256,
+      "realized_loss_rate": 0.100499,
+      "el_coverage_ratio": 0.6593,
+      "mean_predicted_lgd": 0.5049,
+      "mean_realized_lgd_defaults": 0.6058
+    }
+  },
+  "drift_monitoring": {
+    "psi_dev_holdout": {
+      "psi": 0.005285,
+      "status": "green",
+      "status_label": "Stable (< 0.10)"
+    },
+    "psi_oot": {
+      "psi": 0.00225,
+      "status": "green",
+      "status_label": "Stable (< 0.10)"
+    },
+    "psi_stressed": {
+      "psi": 1.199184,
+      "status": "red",
+      "status_label": "Significant Drift (>= 0.25)"
+    },
+    "csi_oot": [
+      {
+        "feature": "dti_ratio",
+        "n_bins": 8,
+        "csi": 0.008466,
+        "status": "green",
+        "status_label": "Stable (< 0.10)",
+        "max_bin_shift_pct": 0.0265
+      },
+      {
+        "feature": "annual_income",
+        "n_bins": 6,
+        "csi": 0.004267,
+        "status": "green",
+        "status_label": "Stable (< 0.10)",
+        "max_bin_shift_pct": 0.01675
+      },
+      {
+        "feature": "credit_utilization",
+        "n_bins": 8,
+        "csi": 0.002683,
+        "status": "green",
+        "status_label": "Stable (< 0.10)",
+        "max_bin_shift_pct": 0.012
+      },
+      {
+        "feature": "credit_age_months",
+        "n_bins": 7,
+        "csi": 0.001936,
+        "status": "green",
+        "status_label": "Stable (< 0.10)",
+        "max_bin_shift_pct": 0.010896
+      },
+      {
+        "feature": "recent_inquiries_6m",
+        "n_bins": 4,
+        "csi": 0.00156,
+        "status": "green",
+        "status_label": "Stable (< 0.10)",
+        "max_bin_shift_pct": 0.014396
+      },
+      {
+        "feature": "employment_years",
+        "n_bins": 5,
+        "csi": 0.001326,
+        "status": "green",
+        "status_label": "Stable (< 0.10)",
+        "max_bin_shift_pct": 0.017229
+      },
+      {
+        "feature": "loan_to_income",
+        "n_bins": 5,
+        "csi": 0.001302,
+        "status": "green",
+        "status_label": "Stable (< 0.10)",
+        "max_bin_shift_pct": 0.008646
+      },
+      {
+        "feature": "home_ownership",
+        "n_bins": 3,
+        "csi": 0.000994,
+        "status": "green",
+        "status_label": "Stable (< 0.10)",
+        "max_bin_shift_pct": 0.015104
+      },
+      {
+        "feature": "delinq_24m",
+        "n_bins": 2,
+        "csi": 0.000854,
+        "status": "green",
+        "status_label": "Stable (< 0.10)",
+        "max_bin_shift_pct": 0.012167
+      }
+    ],
+    "csi_stressed": [
+      {
+        "feature": "dti_ratio",
+        "n_bins": 8,
+        "csi": 1.208867,
+        "status": "red",
+        "status_label": "Significant Drift (>= 0.25)",
+        "max_bin_shift_pct": 0.2225
+      },
+      {
+        "feature": "credit_utilization",
+        "n_bins": 8,
+        "csi": 0.656013,
+        "status": "red",
+        "status_label": "Significant Drift (>= 0.25)",
+        "max_bin_shift_pct": 0.256
+      },
+      {
+        "feature": "recent_inquiries_6m",
+        "n_bins": 4,
+        "csi": 0.470636,
+        "status": "red",
+        "status_label": "Significant Drift (>= 0.25)",
+        "max_bin_shift_pct": 0.221146
+      },
+      {
+        "feature": "delinq_24m",
+        "n_bins": 2,
+        "csi": 0.129349,
+        "status": "amber",
+        "status_label": "Moderate Shift (0.10 - 0.25)",
+        "max_bin_shift_pct": 0.165083
+      },
+      {
+        "feature": "annual_income",
+        "n_bins": 6,
+        "csi": 0.126961,
+        "status": "amber",
+        "status_label": "Moderate Shift (0.10 - 0.25)",
+        "max_bin_shift_pct": 0.09675
+      },
+      {
+        "feature": "credit_age_months",
+        "n_bins": 7,
+        "csi": 0.071366,
+        "status": "green",
+        "status_label": "Stable (< 0.10)",
+        "max_bin_shift_pct": 0.066604
+      },
+      {
+        "feature": "home_ownership",
+        "n_bins": 3,
+        "csi": 0.010309,
+        "status": "green",
+        "status_label": "Stable (< 0.10)",
+        "max_bin_shift_pct": 0.049146
+      },
+      {
+        "feature": "employment_years",
+        "n_bins": 5,
+        "csi": 0.003519,
+        "status": "green",
+        "status_label": "Stable (< 0.10)",
+        "max_bin_shift_pct": 0.013729
+      },
+      {
+        "feature": "loan_to_income",
+        "n_bins": 5,
+        "csi": 0.000839,
+        "status": "green",
+        "status_label": "Stable (< 0.10)",
+        "max_bin_shift_pct": 0.01175
+      }
+    ],
+    "n_red_features_oot": 0,
+    "n_amber_features_oot": 0,
+    "n_red_features_stressed": 3,
+    "n_amber_features_stressed": 2
+  }
+}
